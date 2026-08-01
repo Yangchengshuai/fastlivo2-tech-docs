@@ -1,5 +1,7 @@
 # FASTLIVO2 系统概述
 
+> **代码校准（2026-08-01）**：本章旧正文包含若干与 `main@0d2c034` 不符的表述。当前系统是 ROS1 单节点；LiDAR `voxel_map_` 与视觉 `feat_map` 是两张独立哈希表；法向量由 `updateReferencePatch()` 在主线程同步更新；不存在独立法向量线程；视觉更新入口是 `processFrame()` → `computeJacobianAndUpdateEKF()`，没有旧文所列的 `computeJacobianAndUpdateEKF` 以外虚构接口。固定频率、复杂度和 FASTLIVO1 对比若无基准仅作背景，不作为代码事实。详见 [`00-代码基线审查报告.md`](00-代码基线审查报告.md)。
+
 ## 1. FASTLIVO 系列算法简介
 
 FASTLIVO2（Fast, Direct LiDAR-Inertial-Visual Odometry）是一种高效的激光雷达-惯性-视觉融合定位建图系统，在恶劣环境下展现出强大的实时 3D 重建和机器人定位能力。该算法于 2024 年被 T-RO（IEEE Transactions on Robotics）期刊接收。
